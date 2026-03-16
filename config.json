@@ -1,0 +1,16 @@
+{
+  "strategy": {
+    "short_delta": 0.4,
+    "long_delta": 0.2,
+    "risk_free_rate": 0.07,
+    "strike_step": 100,
+    "lot_size": 15
+  },
+  "costs": {
+    "brokerage_per_order": 20.0,
+    "stt_percent": 0.05,
+    "txn_charges_percent": 0.05,
+    "gst_percent": 18.0,
+    "slippage_points_per_leg": 1.0
+  }
+}

@@ -1,7 +1,16 @@
 import pandas as pd
 import numpy as np
+import json
 from scipy.stats import norm
 from datetime import datetime, timedelta
+
+# Load Configuration
+with open('config.json', 'r') as f:
+    config = json.load(f)
+
+STRAT = config['strategy']
+COSTS = config['costs']
+LOT_SIZE = STRAT.get('lot_size', 1) # Default to 1 if not specified
 
 # Black-Scholes Functions
 def black_scholes_delta(S, K, T, r, sigma, option_type='c'):
@@ -24,7 +33,8 @@ def black_scholes_price(S, K, T, r, sigma, option_type='c'):
         return K * np.exp(-r * T) * norm.cdf(-d2) - S * norm.cdf(-d1)
 
 def find_strike_by_delta(S, T, r, sigma, target_delta, option_type='c'):
-    strikes = np.arange(int(S*0.7), int(S*1.3), 100)
+    step = STRAT['strike_step']
+    strikes = np.arange(int(S*0.7), int(S*1.3), step)
     best_strike = S
     min_diff = float('inf')
     for K in strikes:
@@ -33,6 +43,18 @@ def find_strike_by_delta(S, T, r, sigma, target_delta, option_type='c'):
             min_diff = abs(abs(delta) - abs(target_delta))
             best_strike = K
     return best_strike
+
+def calculate_costs(premium_total_per_unit, num_legs=4):
+    # Brokerage is per order (not per unit)
+    brokerage = COSTS['brokerage_per_order'] * num_legs
+
+    # Taxes are on total premium value (premium * lot_size)
+    total_premium_value = premium_total_per_unit * LOT_SIZE
+    stt = total_premium_value * (COSTS['stt_percent'] / 100)
+    txn = total_premium_value * (COSTS['txn_charges_percent'] / 100)
+    gst = (brokerage + txn) * (COSTS['gst_percent'] / 100)
+
+    return brokerage + stt + txn + gst
 
 def get_expiry_date(date, all_dates):
     month_dates = [d for d in all_dates if d.year == date.year and d.month == date.month]
@@ -49,10 +71,9 @@ def backtest(limit_month=None):
     data.rename(columns={'Close_VIX': 'VIX'}, inplace=True)
     data['VIX'] = data['VIX'] / 100.0
 
-    r = 0.07
+    r = STRAT['risk_free_rate']
     all_dates = data.index.tolist()
 
-    results = []
     trades = []
 
     data['month_period'] = data.index.to_period('M')
@@ -66,88 +87,84 @@ def backtest(limit_month=None):
         atm_strike = round(first_day_close / 100) * 100
         expiry_date = get_expiry_date(month_data.index[0], all_dates)
 
-        print(f"1st Day Close: {first_day_close:.2f}, ATM Strike: {atm_strike}, Expiry: {expiry_date.date()}")
-
-        # Combined Chart Calculation
         comb_rows = []
         for curr_date, row in month_data.iterrows():
             T = (expiry_date - curr_date).days / 365.0
             spot_close = row['Close']
-            spot_high = row['High']
-            spot_low = row['Low']
             vix = row['VIX']
-
             close_price = black_scholes_price(spot_close, atm_strike, T, r, vix, 'c') + \
                           black_scholes_price(spot_close, atm_strike, T, r, vix, 'p')
 
-            # Estimate High/Low of combination
+            spot_high, spot_low = row['High'], row['Low']
             h1 = black_scholes_price(spot_high, atm_strike, T, r, vix, 'c') + black_scholes_price(spot_high, atm_strike, T, r, vix, 'p')
             h2 = black_scholes_price(spot_low, atm_strike, T, r, vix, 'c') + black_scholes_price(spot_low, atm_strike, T, r, vix, 'p')
 
-            comb_rows.append({
-                'Date': curr_date,
-                'Close': close_price,
-                'High': max(h1, h2, close_price),
-                'Low': min(h1, h2, close_price)
-            })
+            comb_rows.append({'Date': curr_date, 'Close': close_price, 'High': max(h1, h2, close_price), 'Low': min(h1, h2, close_price)})
 
         comb_df = pd.DataFrame(comb_rows).set_index('Date')
 
-        # Trading Logic
         position = None
         for i in range(1, len(month_data)):
             curr_date = month_data.index[i]
             prev_date = month_data.index[i-1]
-
             curr_comb = comb_df.loc[curr_date]
             prev_comb = comb_df.loc[prev_date]
 
             if position is None:
-                # ENTRY Logic: Close < prev Low
                 if curr_comb['Close'] < prev_comb['Low']:
-                    S = month_data.iloc[i]['Close']
-                    V = month_data.iloc[i]['VIX']
+                    S, V = month_data.iloc[i]['Close'], month_data.iloc[i]['VIX']
                     T = (expiry_date - curr_date).days / 365.0
-
                     if T <= 0: continue
 
-                    sc = find_strike_by_delta(S, T, r, V, 0.4, 'c')
-                    sp = find_strike_by_delta(S, T, r, V, -0.4, 'p')
-                    bc = find_strike_by_delta(S, T, r, V, 0.2, 'c')
-                    bp = find_strike_by_delta(S, T, r, V, -0.2, 'p')
+                    sc = find_strike_by_delta(S, T, r, V, STRAT['short_delta'], 'c')
+                    sp = find_strike_by_delta(S, T, r, V, -STRAT['short_delta'], 'p')
+                    bc = find_strike_by_delta(S, T, r, V, STRAT['long_delta'], 'c')
+                    bp = find_strike_by_delta(S, T, r, V, -STRAT['long_delta'], 'p')
 
-                    entry_credit = (black_scholes_price(S, sc, T, r, V, 'c') +
-                                    black_scholes_price(S, sp, T, r, V, 'p') -
-                                    black_scholes_price(S, bc, T, r, V, 'c') -
-                                    black_scholes_price(S, bp, T, r, V, 'p'))
+                    legs = [(sc, 'c', -1), (sp, 'p', -1), (bc, 'c', 1), (bp, 'p', 1)]
 
-                    position = {'entry_date': curr_date, 'strikes': (bp, sp, sc, bc), 'entry_credit': entry_credit}
-                    print(f"  [SIGNAL] Combined Close ({curr_comb['Close']:.2f}) < Prev Low ({prev_comb['Low']:.2f})")
-                    print(f"  [ENTRY] {curr_date.date()} | Credit: {entry_credit:.2f} | Strikes: {position['strikes']}")
+                    entry_premiums = [black_scholes_price(S, k, T, r, V, t) for k, t, q in legs]
+                    adj_premiums = [p - COSTS['slippage_points_per_leg'] if q < 0 else p + COSTS['slippage_points_per_leg']
+                                   for p, (k, t, q) in zip(entry_premiums, legs)]
+
+                    entry_credit_per_unit = sum([-p*q for p, (k, t, q) in zip(adj_premiums, legs)])
+                    total_premium_per_unit = sum(adj_premiums)
+                    entry_costs = calculate_costs(total_premium_per_unit)
+
+                    position = {
+                        'entry_date': curr_date, 'legs': legs,
+                        'entry_credit': entry_credit_per_unit * LOT_SIZE, 'entry_costs': entry_costs
+                    }
+                    print(f"  [ENTRY] {curr_date.date()} | Net Credit: {position['entry_credit']:.2f} | Costs: {entry_costs:.2f}")
             else:
-                # EXIT Logic: Close > prev High
                 if curr_comb['Close'] > prev_comb['High'] or curr_date == expiry_date:
-                    S = month_data.iloc[i]['Close']
-                    V = month_data.iloc[i]['VIX']
+                    S, V = month_data.iloc[i]['Close'], month_data.iloc[i]['VIX']
                     T = (expiry_date - curr_date).days / 365.0
 
-                    exit_cost = (black_scholes_price(S, position['strikes'][2], T, r, V, 'c') +
-                                 black_scholes_price(S, position['strikes'][1], T, r, V, 'p') -
-                                 black_scholes_price(S, position['strikes'][3], T, r, V, 'c') -
-                                 black_scholes_price(S, position['strikes'][0], T, r, V, 'p'))
+                    exit_premiums = [black_scholes_price(S, k, T, r, V, t) for k, t, q in position['legs']]
+                    adj_premiums = [p + COSTS['slippage_points_per_leg'] if q < 0 else p - COSTS['slippage_points_per_leg']
+                                   for p, (k, t, q) in zip(exit_premiums, position['legs'])]
 
-                    pnl = position['entry_credit'] - exit_cost
-                    trades.append({'entry': position['entry_date'], 'exit': curr_date, 'pnl': pnl})
+                    exit_cost_per_unit = sum([p*(-q) for p, (k, t, q) in zip(adj_premiums, position['legs'])])
+                    total_premium_per_unit = sum(adj_premiums)
+                    exit_costs = calculate_costs(total_premium_per_unit)
 
-                    reason = "Expiry" if curr_date == expiry_date else f"Combined Close ({curr_comb['Close']:.2f}) > Prev High ({prev_comb['High']:.2f})"
-                    print(f"  [SIGNAL] {reason}")
-                    print(f"  [EXIT] {curr_date.date()} | PnL: {pnl:.2f}")
+                    gross_pnl = position['entry_credit'] - (exit_cost_per_unit * LOT_SIZE)
+                    net_pnl = gross_pnl - position['entry_costs'] - exit_costs
+
+                    trades.append({'entry': position['entry_date'], 'exit': curr_date, 'gross_pnl': gross_pnl, 'net_pnl': net_pnl, 'costs': position['entry_costs'] + exit_costs})
+                    print(f"  [EXIT] {curr_date.date()} | Gross PnL: {gross_pnl:.2f} | Net PnL: {net_pnl:.2f}")
                     position = None
 
     if not trades: return
-    df_trades = pd.DataFrame(trades)
+    df = pd.DataFrame(trades)
     print(f"\nSummary for {limit_month or 'Full Year'}:")
-    print(f"Trades: {len(df_trades)}, Total PnL: {df_trades['pnl'].sum():.2f}, Win Rate: {(df_trades['pnl']>0).mean()*100:.1f}%")
+    print(f"Lot Size: {LOT_SIZE}")
+    print(f"Total Trades: {len(df)}")
+    print(f"Gross PnL: {df['gross_pnl'].sum():.2f}")
+    print(f"Total Costs: {df['costs'].sum():.2f}")
+    print(f"Net PnL: {df['net_pnl'].sum():.2f}")
+    print(f"Win Rate (Net): {(df['net_pnl']>0).mean()*100:.1f}%")
 
 if __name__ == "__main__":
     import sys
