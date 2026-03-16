@@ -1,0 +1,155 @@
+
+--- Processing 2023-01 ---
+1st Day Close: 43203.10, ATM Strike: 43200, Expiry: 2023-01-31
+  [SIGNAL] Combined Close (1398.03) < Prev Low (1417.28)
+  [ENTRY] 2023-01-05 | Credit: 582.14 | Strikes: (np.int64(41426), np.int64(42426), np.int64(43326), np.int64(44326))
+  [SIGNAL] Combined Close (1487.86) > Prev High (1468.99)
+  [EXIT] 2023-01-06 | PnL: -10.11
+  [SIGNAL] Combined Close (1276.98) < Prev Low (1366.75)
+  [ENTRY] 2023-01-09 | Credit: 525.58 | Strikes: (np.int64(41507), np.int64(42407), np.int64(43207), np.int64(44107))
+  [SIGNAL] Combined Close (1511.69) > Prev High (1398.23)
+  [EXIT] 2023-01-10 | PnL: -36.13
+  [SIGNAL] Combined Close (1226.01) < Prev Low (1316.22)
+  [ENTRY] 2023-01-13 | Credit: 468.77 | Strikes: (np.int64(41359), np.int64(42159), np.int64(42859), np.int64(43659))
+  [SIGNAL] Combined Close (1520.95) > Prev High (778.88)
+  [EXIT] 2023-01-25 | PnL: 18.60
+
+--- Processing 2023-02 ---
+1st Day Close: 40513.00, ATM Strike: 40500, Expiry: 2023-02-28
+  [SIGNAL] Combined Close (1388.13) < Prev Low (1481.73)
+  [ENTRY] 2023-02-02 | Credit: 582.83 | Strikes: (np.int64(39468), np.int64(40468), np.int64(41368), np.int64(42368))
+  [SIGNAL] Combined Close (1581.05) > Prev High (1408.69)
+  [EXIT] 2023-02-03 | PnL: -3.76
+  [SIGNAL] Combined Close (1173.87) < Prev Low (1288.84)
+  [ENTRY] 2023-02-13 | Credit: 382.46 | Strikes: (np.int64(40497), np.int64(41097), np.int64(41697), np.int64(42397))
+  [SIGNAL] Expiry
+  [EXIT] 2023-02-28 | PnL: -217.54
+
+--- Processing 2023-03 ---
+1st Day Close: 40698.15, ATM Strike: 40700, Expiry: 2023-03-31
+  [SIGNAL] Combined Close (1181.25) < Prev Low (1205.54)
+  [ENTRY] 2023-03-02 | Credit: 533.17 | Strikes: (np.int64(39372), np.int64(40272), np.int64(40972), np.int64(41872))
+  [SIGNAL] Combined Close (1266.88) > Prev High (1208.85)
+  [EXIT] 2023-03-03 | PnL: -30.56
+  [SIGNAL] Combined Close (1040.44) < Prev Low (1159.94)
+  [ENTRY] 2023-03-10 | Credit: 437.44 | Strikes: (np.int64(39539), np.int64(40339), np.int64(41039), np.int64(41739))
+  [SIGNAL] Combined Close (1414.65) > Prev High (1071.97)
+  [EXIT] 2023-03-13 | PnL: -103.81
+  [SIGNAL] Combined Close (1245.07) < Prev Low (1458.94)
+  [ENTRY] 2023-03-17 | Credit: 403.15 | Strikes: (np.int64(38718), np.int64(39418), np.int64(40018), np.int64(40718))
+  [SIGNAL] Combined Close (1120.12) > Prev High (999.09)
+  [EXIT] 2023-03-23 | PnL: 82.64
+  [SIGNAL] Combined Close (783.13) < Prev Low (1044.32)
+  [ENTRY] 2023-03-29 | Credit: 124.63 | Strikes: (np.int64(39637), np.int64(39837), np.int64(40037), np.int64(40237))
+  [SIGNAL] Expiry
+  [EXIT] 2023-03-31 | PnL: -75.37
+
+--- Processing 2023-04 ---
+1st Day Close: 40813.05, ATM Strike: 40800, Expiry: 2023-04-28
+  [SIGNAL] Combined Close (1059.00) < Prev Low (1067.96)
+  [ENTRY] 2023-04-05 | Credit: 471.14 | Strikes: (np.int64(40099), np.int64(40899), np.int64(41499), np.int64(42299))
+  [SIGNAL] Combined Close (1023.68) > Prev High (970.53)
+  [EXIT] 2023-04-11 | PnL: 43.89
+  [SIGNAL] Combined Close (1382.44) < Prev Low (1388.75)
+  [ENTRY] 2023-04-21 | Credit: 224.37 | Strikes: (np.int64(41582), np.int64(41982), np.int64(42382), np.int64(42782))
+  [SIGNAL] Combined Close (1867.07) > Prev High (1640.06)
+  [EXIT] 2023-04-24 | PnL: -19.26
+
+--- Processing 2023-05 ---
+1st Day Close: 43352.10, ATM Strike: 43400, Expiry: 2023-05-31
+  [SIGNAL] Combined Close (1137.26) < Prev Low (1159.84)
+  [ENTRY] 2023-05-03 | Credit: 500.33 | Strikes: (np.int64(42418), np.int64(43218), np.int64(43918), np.int64(44818))
+  [SIGNAL] Combined Close (1179.41) > Prev High (1141.75)
+  [EXIT] 2023-05-04 | PnL: -7.31
+  [SIGNAL] Combined Close (1096.44) < Prev Low (1181.74)
+  [ENTRY] 2023-05-08 | Credit: 472.40 | Strikes: (np.int64(42398), np.int64(43198), np.int64(43898), np.int64(44698))
+  [SIGNAL] Combined Close (1167.80) > Prev High (1153.84)
+  [EXIT] 2023-05-15 | PnL: -0.46
+  [SIGNAL] Combined Close (951.79) < Prev Low (1033.61)
+  [ENTRY] 2023-05-17 | Credit: 418.86 | Strikes: (np.int64(42889), np.int64(43589), np.int64(44089), np.int64(44789))
+  [SIGNAL] Combined Close (745.77) > Prev High (633.86)
+  [EXIT] 2023-05-26 | PnL: 153.71
+
+--- Processing 2023-06 ---
+1st Day Close: 43790.20, ATM Strike: 43800, Expiry: 2023-06-30
+  [SIGNAL] Combined Close (1116.84) < Prev Low (1144.44)
+  [ENTRY] 2023-06-02 | Credit: 467.55 | Strikes: (np.int64(43056), np.int64(43856), np.int64(44556), np.int64(45356))
+  [SIGNAL] Combined Close (563.87) > Prev High (494.71)
+  [EXIT] 2023-06-28 | PnL: 392.61
+
+--- Processing 2023-07 ---
+1st Day Close: 45158.10, ATM Strike: 45200, Expiry: 2023-07-31
+  [SIGNAL] Combined Close (1061.90) < Prev Low (1113.84)
+  [ENTRY] 2023-07-07 | Credit: 482.11 | Strikes: (np.int64(44047), np.int64(44847), np.int64(45447), np.int64(46247))
+  [SIGNAL] Combined Close (1196.24) > Prev High (912.90)
+  [EXIT] 2023-07-20 | PnL: -75.50
+  [SIGNAL] Combined Close (891.27) < Prev Low (974.43)
+  [ENTRY] 2023-07-24 | Credit: 298.03 | Strikes: (np.int64(45346), np.int64(45846), np.int64(46146), np.int64(46646))
+  [SIGNAL] Expiry
+  [EXIT] 2023-07-31 | PnL: 103.13
+
+--- Processing 2023-08 ---
+1st Day Close: 45592.50, ATM Strike: 45600, Expiry: 2023-08-31
+  [SIGNAL] Combined Close (1106.46) < Prev Low (1146.18)
+  [ENTRY] 2023-08-04 | Credit: 473.70 | Strikes: (np.int64(44015), np.int64(44815), np.int64(45415), np.int64(46215))
+  [SIGNAL] Combined Close (1219.62) > Prev High (1219.28)
+  [EXIT] 2023-08-10 | PnL: -1.52
+  [SIGNAL] Combined Close (1542.63) < Prev Low (1589.93)
+  [ENTRY] 2023-08-21 | Credit: 305.01 | Strikes: (np.int64(43401), np.int64(43901), np.int64(44301), np.int64(44801))
+  [SIGNAL] Combined Close (1331.75) > Prev High (1146.24)
+  [EXIT] 2023-08-25 | PnL: 38.95
+  [SIGNAL] Combined Close (1085.12) < Prev Low (1213.48)
+  [ENTRY] 2023-08-28 | Credit: 146.50 | Strikes: (np.int64(44146), np.int64(44346), np.int64(44646), np.int64(44946))
+  [SIGNAL] Combined Close (1358.65) > Prev High (1153.27)
+  [EXIT] 2023-08-30 | PnL: 36.83
+
+--- Processing 2023-09 ---
+1st Day Close: 44436.10, ATM Strike: 44400, Expiry: 2023-09-29
+  [SIGNAL] Combined Close (1063.17) < Prev Low (1134.42)
+  [ENTRY] 2023-09-04 | Credit: 471.30 | Strikes: (np.int64(43704), np.int64(44504), np.int64(45104), np.int64(45904))
+  [SIGNAL] Combined Close (1093.24) > Prev High (995.64)
+  [EXIT] 2023-09-07 | PnL: 14.17
+  [SIGNAL] Combined Close (1689.04) < Prev Low (1774.40)
+  [ENTRY] 2023-09-18 | Credit: 303.77 | Strikes: (np.int64(45385), np.int64(45885), np.int64(46285), np.int64(46785))
+  [SIGNAL] Expiry
+  [EXIT] 2023-09-29 | PnL: -196.23
+
+--- Processing 2023-10 ---
+1st Day Close: 44399.05, ATM Strike: 44400, Expiry: 2023-10-31
+  [SIGNAL] Combined Close (1127.16) < Prev Low (1153.44)
+  [ENTRY] 2023-10-04 | Credit: 475.86 | Strikes: (np.int64(43074), np.int64(43874), np.int64(44574), np.int64(45374))
+  [SIGNAL] Combined Close (1017.95) > Prev High (986.25)
+  [EXIT] 2023-10-09 | PnL: 33.98
+  [SIGNAL] Combined Close (961.67) < Prev Low (989.40)
+  [ENTRY] 2023-10-10 | Credit: 414.56 | Strikes: (np.int64(43552), np.int64(44252), np.int64(44852), np.int64(45552))
+  [SIGNAL] Combined Close (797.36) > Prev High (783.46)
+  [EXIT] 2023-10-18 | PnL: 21.92
+  [SIGNAL] Combined Close (1584.15) < Prev Low (1642.33)
+  [ENTRY] 2023-10-27 | Credit: 143.93 | Strikes: (np.int64(42447), np.int64(42647), np.int64(42947), np.int64(43247))
+  [SIGNAL] Expiry
+  [EXIT] 2023-10-31 | PnL: 143.93
+
+--- Processing 2023-11 ---
+1st Day Close: 42700.95, ATM Strike: 42700, Expiry: 2023-11-30
+  [SIGNAL] Combined Close (1135.91) < Prev Low (1156.85)
+  [ENTRY] 2023-11-02 | Credit: 439.17 | Strikes: (np.int64(42212), np.int64(42912), np.int64(43612), np.int64(44412))
+  [SIGNAL] Combined Close (1357.67) > Prev High (1277.53)
+  [EXIT] 2023-11-06 | PnL: -18.49
+  [SIGNAL] Combined Close (1622.83) < Prev Low (1630.55)
+  [ENTRY] 2023-11-16 | Credit: 353.93 | Strikes: (np.int64(43413), np.int64(44013), np.int64(44513), np.int64(45113))
+  [SIGNAL] Combined Close (1136.98) > Prev High (1047.60)
+  [EXIT] 2023-11-24 | PnL: 50.97
+
+--- Processing 2023-12 ---
+1st Day Close: 44814.20, ATM Strike: 44800, Expiry: 2023-12-29
+  [SIGNAL] Combined Close (2468.28) < Prev Low (2565.98)
+  [ENTRY] 2023-12-12 | Credit: 474.57 | Strikes: (np.int64(46168), np.int64(46968), np.int64(47568), np.int64(48368))
+  [SIGNAL] Combined Close (3063.83) > Prev High (2550.94)
+  [EXIT] 2023-12-14 | PnL: -8.29
+  [SIGNAL] Combined Close (2725.58) < Prev Low (2933.69)
+  [ENTRY] 2023-12-20 | Credit: 389.60 | Strikes: (np.int64(46611), np.int64(47311), np.int64(47811), np.int64(48411))
+  [SIGNAL] Combined Close (3499.38) > Prev High (3064.22)
+  [EXIT] 2023-12-27 | PnL: 6.50
+
+Summary for Full Year:
+Trades: 29, Total PnL: 337.49, Win Rate: 48.3%
